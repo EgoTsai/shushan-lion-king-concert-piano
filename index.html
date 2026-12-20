@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Can You Feel The Love Tonight — 演奏級鋼琴獨奏完整譜（給書珊老師）</title>
+  <meta name="description" content="《獅子王》主題曲 Can You Feel The Love Tonight 演奏級 76 小節完整雙手鋼琴獨奏版：專業 MusicXML 製譜排版、Yamaha C5 音樂廳平台鋼琴採樣同步跟譜、踏板與表情記號，提供 MusicXML / MIDI / MP3 下載與 A4 正式列印。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.8.9/build/opensheetmusicdisplay.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --panel: #ffffff;
+      --panel-soft: #faf7f2;
+      --ink: #1a1816;
+      --muted: #645c52;
+      --border: #e5ddd0;
+      --gold: #9a6b24;
+      --gold-soft: #f5ebd8;
+      --rh: #d97706;
+      --lh: #1d4ed8;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    .font-serif-title {
+      font-family: Georgia, "Times New Roman", "Noto Serif TC", "Songti TC", serif;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+    .panel-soft {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      transition: all 120ms ease;
+    }
+    .btn:hover { background: var(--gold-soft); border-color: var(--gold); }
+    .btn-active {
+      background: var(--gold-soft) !important;
+      border-color: var(--gold) !important;
+      color: #69440d !important;
+      font-weight: 600;
+    }
+    .btn-gold {
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: #ffffff;
+    }
+    .btn-gold:hover { opacity: 0.92; }
+    .score-paper {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(26, 24, 22, 0.06);
+    }
+    #osmd-container svg { max-width: 100%; height: auto; }
+    .pk-w, .pk-b { transition: background-color 60ms ease; user-select: none; -webkit-tap-highlight-color: transparent; }
+    audio { height: 34px; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .score-paper { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      #osmd-container { width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-3 sm:p-6 pb-36">
+  <div class="max-w-6xl mx-auto space-y-4">
+    <!-- Concert Program Header & Master Controls -->
+    <header class="no-print panel rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold tracking-wide" style="background: var(--gold-soft); color: #784f12;">
+              CONCERT PIANO SOLO EDITION · 76 MEASURES
+            </span>
+            <span id="piano-engine-badge" class="px-2 py-0.5 rounded-full text-xs font-medium border border-amber-200 bg-amber-50 text-amber-900">
+              ⏳ 載入 Yamaha C5 平台鋼琴採樣中…
+            </span>
+          </div>
+          <h1 class="font-serif-title text-2xl sm:text-3xl font-bold tracking-tight">
+            Can You Feel The Love Tonight
+          </h1>
+          <p class="text-xs sm:text-sm" style="color: var(--muted);">
+            《獅子王》演奏級完整複刻雙手鋼琴譜 · 獻給 <strong>書珊老師</strong>（Elton John / Tim Rice · 原調 B♭ 大調完整六樂段）
+          </p>
+        </div>
+
+        <!-- Pro Downloads & Print -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-print" type="button" class="btn-gold px-3.5 py-2 rounded-lg text-xs font-semibold shadow-sm">
+            🖨️ 列印正式 A4 演奏譜
+          </button>
+          <a id="dl-xml" href="scores/can-you-feel-the-love-tonight-concert-bb.musicxml" download
+            class="btn px-3 py-2 rounded-lg text-xs font-medium" title="可匯入 MuseScore / Dorico / Sibelius / Finale / forScore">
+            📄 MusicXML
+          </a>
+          <a id="dl-mid" href="scores/can-you-feel-the-love-tonight-concert-bb.mid" download
+            class="btn px-3 py-2 rounded-lg text-xs font-medium" title="標準雙手 MIDI（含延音踏板與速度曲線）">
+            🎹 MIDI
+          </a>
+          <a id="dl-mp3" href="audio/can-you-feel-the-love-tonight-concert-bb.mp3" download
+            class="btn px-3 py-2 rounded-lg text-xs font-medium">
+            🎧 MP3
+          </a>
+        </div>
+      </div>
+
+      <!-- Studio Pre-Rendered MP3 Bar -->
+      <div class="panel-soft rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="mp3-label" class="text-xs font-semibold">🎼 音樂廳演奏示範錄音（原調 B♭ 大調 · 完整六樂段 2分42秒）</div>
+          <div class="text-xs" style="color: var(--muted);">可直接聽完整音樂廳錄音，或點下方「▶ Yamaha C5 同步跟譜演奏」即時跟隨游標與鍵盤</div>
+        </div>
+        <audio id="studio-audio" controls preload="metadata" class="w-full sm:w-80">
+          <source id="studio-audio-src" src="audio/can-you-feel-the-love-tonight-concert-bb.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+
+      <!-- Primary Live Playback & Practice Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t" style="border-color: var(--border);">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-play" type="button"
+            class="btn-gold inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold shadow-sm">
+            <span id="play-icon">▶</span>
+            <span id="play-label">Yamaha C5 同步跟譜演奏</span>
+          </button>
+
+          <!-- Key Switcher -->
+          <div class="inline-flex rounded-lg overflow-hidden text-xs" style="border: 1px solid var(--border);">
+            <button data-key="Bb" class="key-btn btn-active px-2.5 py-2">原調 B♭ 大調</button>
+            <button data-key="C" class="key-btn px-2.5 py-2" style="color: var(--muted);">移調 C 大調</button>
+          </div>
+
+          <!-- Speed -->
+          <div class="inline-flex rounded-lg overflow-hidden text-xs" style="border: 1px solid var(--border);">
+            <button data-speed="0.65" class="speed-btn px-2 py-2" style="color: var(--muted);">65%</button>
+            <button data-speed="0.8" class="speed-btn px-2 py-2" style="color: var(--muted);">80%</button>
+            <button data-speed="0.9" class="speed-btn px-2 py-2" style="color: var(--muted);">90%</button>
+            <button data-speed="1" class="speed-btn btn-active px-2.5 py-2">原速</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <!-- Hand Isolation -->
+          <div class="inline-flex rounded-lg overflow-hidden text-xs" style="border: 1px solid var(--border);">
+            <button data-hand="both" class="hand-btn btn-active px-2.5 py-2">雙手</button>
+            <button data-hand="rh" class="hand-btn px-2 py-2" style="color: var(--muted);">右手</button>
+            <button data-hand="lh" class="hand-btn px-2 py-2" style="color: var(--muted);">左手</button>
+          </div>
+
+          <!-- Custom Measure Loop -->
+          <div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs panel-soft">
+            <span style="color: var(--muted);">循環 m.</span>
+            <input id="loop-from" type="number" min="1" max="76" value="49" class="w-11 px-1 py-0.5 rounded border text-center font-mono bg-white" style="border-color: var(--border);" />
+            <span style="color: var(--muted);">–</span>
+            <input id="loop-to" type="number" min="1" max="76" value="56" class="w-11 px-1 py-0.5 rounded border text-center font-mono bg-white" style="border-color: var(--border);" />
+            <button id="btn-loop" type="button" class="btn px-2 py-0.5 rounded text-xs">🔁</button>
+          </div>
+
+          <!-- Staff Zoom -->
+          <div class="inline-flex items-center rounded-lg overflow-hidden text-xs" style="border: 1px solid var(--border);">
+            <button id="zoom-out" type="button" class="px-2 py-2 hover:bg-amber-50">A−</button>
+            <span id="zoom-val" class="px-2 py-2 font-mono text-xs" style="color: var(--muted);">92%</span>
+            <button id="zoom-in" type="button" class="px-2 py-2 hover:bg-amber-50">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rehearsal Section Jump Bar + Arranger Performance Notes Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs">
+          <span class="shrink-0 font-semibold" style="color: var(--muted);">排練記號跳轉：</span>
+          <button data-bar="0" class="sec-jump btn px-2.5 py-1 rounded-full whitespace-nowrap">[Intro] 前奏 m.1</button>
+          <button data-bar="8" class="sec-jump btn px-2.5 py-1 rounded-full whitespace-nowrap">[A] 主歌 m.9</button>
+          <button data-bar="24" class="sec-jump btn px-2.5 py-1 rounded-full whitespace-nowrap">[B] 副歌 m.25</button>
+          <button data-bar="40" class="sec-jump btn px-2.5 py-1 rounded-full whitespace-nowrap">[C] 間奏 m.41</button>
+          <button data-bar="48" class="sec-jump btn px-2.5 py-1 rounded-full whitespace-nowrap">[D] 八度高潮 m.49</button>
+          <button data-bar="64" class="sec-jump btn px-2.5 py-1 rounded-full whitespace-nowrap">[E] 感動尾奏 m.65</button>
+        </div>
+        <button id="btn-notes" type="button" class="btn px-2.5 py-1 rounded-lg text-xs shrink-0">📖 編曲與演奏詮釋筆記 ▾</button>
+      </div>
+
+      <!-- Collapsible Arranger Performance Notes for Shushan -->
+      <div id="notes-drawer" class="hidden panel-soft rounded-xl p-3.5 text-xs leading-relaxed space-y-2" style="color: var(--muted);">
+        <div class="font-semibold text-sm" style="color: var(--ink);">🎹 給書珊老師的編曲結構與詮釋建議</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <strong style="color: var(--ink);">1. 織度層次（Texture）</strong><br />
+            <code>[Intro]</code> 忠實還原 Elton John 經典前奏和聲與高音嘆息句；<code>[A] 主歌</code> 左手採寬廣流暢的十度八分音符琶音波浪（<code>Eb–Bb–Eb–G–Bb</code>），右手歌唱性 <em>cantabile</em> 突出旋律線條；<code>[D] 高潮副歌</code> 轉為八度雙音厚實旋律與低音八度支撐，展現交響化張力。
+          </div>
+          <div>
+            <strong style="color: var(--ink);">2. 和聲細節（Harmony）</strong><br />
+            完整保留原曲靈魂轉折：第 23 小節的迪士尼魔幻降七級 <code>A♭</code> 和弦、副歌招牌下行低音線（<code>B♭ → F/A → Gm7 → E♭</code>）、第 30/38/54 小節半音上行（<code>E♭ → C/E → Fsus4 → F</code>），以及尾奏溫柔的變格終止（<code>E♭/B♭ → B♭(add9)</code>）。
+          </div>
+          <div>
+            <strong style="color: var(--ink);">3. 踏板與彈性速度（Pedal &amp; Rubato）</strong><br />
+            譜面已依和聲變化標註切分踏板（<code>Ped. *</code>）；第 8 小節（<code>poco rit.</code>）、第 40 小節接高音區間奏，以及第 70–76 小節（<code>rit. → molto rit. → morendo</code>）建議放寬呼吸，最後一小節滾奏 <code>B♭(add9)</code> 延長音自然消逝。
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Publication-Grade OSMD MusicXML Sheet Paper -->
+    <main class="score-paper rounded-2xl p-4 sm:p-8 min-h-[600px]">
+      <div id="osmd-loading" class="py-16 text-center text-sm" style="color: var(--muted);">
+        🎼 正在以專業製譜引擎（OpenSheetMusicDisplay）排版 76 小節完整雙手總譜…
+      </div>
+      <div id="osmd-container" class="w-full"></div>
+    </main>
+  </div>
+
+  <!-- Sticky Bottom Concert Keyboard & Pedal Monitor -->
+  <div class="no-print fixed bottom-0 left-0 right-0 z-30 border-t shadow-lg backdrop-blur"
+    style="background: rgba(255, 255, 255, 0.96); border-color: var(--border);">
+    <div class="max-w-6xl mx-auto px-3 py-2">
+      <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="ped-badge" class="px-2 py-0.5 rounded font-serif-title italic font-bold border transition-colors"
+            style="border-color: var(--border); color: var(--muted); background: var(--panel-soft);">Ped.</span>
+          <span id="live-status" class="font-mono font-medium truncate">就緒 · 點擊上方排練記號或「▶ Yamaha C5 同步跟譜演奏」</span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="hidden sm:inline" style="color: var(--muted);">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1"></span>右手
+            <span class="inline-block w-2 h-2 rounded-full bg-blue-700 ml-2 mr-1"></span>左手
+          </span>
+          <button id="btn-toggle-kb" type="button" class="btn px-2 py-0.5 rounded text-xs">收合鍵盤 ▾</button>
+        </div>
+      </div>
+      <div id="kb-body" class="w-full overflow-x-auto">
+        <div id="piano-wrap" class="relative mx-auto min-w-[700px] max-w-[1040px] h-[68px] select-none"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Pitch Helpers ---
+    const SEMI = { C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11 };
+    const MIDI_TO_TONE = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    function noteToMidi(nm) {
+      const pc = nm.length === 3 ? nm.slice(0,2) : nm[0];
+      return (parseInt(nm.slice(-1), 10) + 1) * 12 + SEMI[pc];
+    }
+    function midiToToneName(m) {
+      return MIDI_TO_TONE[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+    }
+
+    // --- State ---
+    let scoreData = null;
+    let osmd = null;
+    let cursorTimestamps = [];
+    let cursorIdx = 0;
+    let sampler = null;
+    let samplerReady = false;
+    let fallbackSynth = null;
+    let keyMode = 'Bb';   // 'Bb' | 'C'
+    let speedMult = 1.0;
+    let handMode = 'both'; // 'both' | 'rh' | 'lh'
+    let loopEnabled = false;
+    let zoomLevel = 0.92;
+    let kbOpen = true;
+    let isPlaying = false;
+    let rafId = null;
+    let scheduledTimers = [];
+    let currentPlayStartBar = 0;
+
+    // --- 1. Initialize Real Yamaha C5 Concert Grand Piano Sampler (Tone.js + Salamander) ---
+    function initPianoEngine() {
+      const badge = document.getElementById('piano-engine-badge');
+      const reverb = new Tone.Reverb({ decay: 2.3, preDelay: 0.02, wet: 0.25 }).toDestination();
+      const compressor = new Tone.Compressor(-18, 2.5).connect(reverb);
+
+      // Warm PolySynth fallback in case samples are still loading or offline
+      fallbackSynth = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: 'triangle' },
+        envelope: { attack: 0.008, decay: 0.8, sustain: 0.25, release: 1.4 }
+      }).connect(compressor);
+      fallbackSynth.volume.value = -8;
+
+      const sampleMap = {
+        A0: 'A0.mp3', C1: 'C1.mp3', 'D#1': 'Ds1.mp3', 'F#1': 'Fs1.mp3',
+        A1: 'A1.mp3', C2: 'C2.mp3', 'D#2': 'Ds2.mp3', 'F#2': 'Fs2.mp3',
+        A2: 'A2.mp3', C3: 'C3.mp3', 'D#3': 'Ds3.mp3', 'F#3': 'Fs3.mp3',
+        A3: 'A3.mp3', C4: 'C4.mp3', 'D#4': 'Ds4.mp3', 'F#4': 'Fs4.mp3',
+        A4: 'A4.mp3', C5: 'C5.mp3', 'D#5': 'Ds5.mp3', 'F#5': 'Fs5.mp3',
+        A5: 'A5.mp3', C6: 'C6.mp3', 'D#6': 'Ds6.mp3', 'F#6': 'Fs6.mp3',
+        A6: 'A6.mp3', C7: 'C7.mp3'
+      };
+
+      sampler = new Tone.Sampler({
+        urls: sampleMap,
+        release: 1.6,
+        baseUrl: 'https://tonejs.github.io/audio/salamander/',
+        onload: () => {
+          samplerReady = true;
+          badge.textContent = '🎹 Yamaha C5 音樂廳平台鋼琴採樣已就緒';
+          badge.className = 'px-2 py-0.5 rounded-full text-xs font-medium border border-emerald-200 bg-emerald-50 text-emerald-800';
+        },
+        onerror: () => {
+          badge.textContent = '🎹 內建鋼琴音源就緒（離線模式）';
+        }
+      }).connect(compressor);
+      sampler.volume.value = -2;
+    }
+
+    function triggerPianoNote(midi, when, durSec, velocity) {
+      const inst = samplerReady ? sampler : fallbackSynth;
+      if (!inst) return;
+      inst.triggerAttackRelease(midiToToneName(midi), Math.max(0.15, durSec), when, Math.min(1, Math.max(0.12, velocity)));
+    }
+
+    // --- 2. Initialize OSMD MusicXML Renderer ---
+    async function loadScoreKey(km) {
+      keyMode = km;
+      const suffix = km === 'Bb' ? 'bb' : 'c';
+      const xmlUrl = `scores/can-you-feel-the-love-tonight-concert-${suffix}.musicxml`;
+      const midUrl = `scores/can-you-feel-the-love-tonight-concert-${suffix}.mid`;
+      const mp3Url = `audio/can-you-feel-the-love-tonight-concert-${suffix}.mp3`;
+
+      document.getElementById('dl-xml').href = xmlUrl;
+      document.getElementById('dl-mid').href = midUrl;
+      document.getElementById('dl-mp3').href = mp3Url;
+
+      const audioEl = document.getElementById('studio-audio');
+      const wasPlayingMp3 = !audioEl.paused;
+      document.getElementById('studio-audio-src').src = mp3Url;
+      audioEl.load();
+      if (wasPlayingMp3) audioEl.play().catch(() => {});
+      document.getElementById('mp3-label').textContent = km === 'Bb'
+        ? '🎼 音樂廳演奏示範錄音（原調 B♭ 大調 · 完整六樂段 2分42秒）'
+        : '🎼 音樂廳演奏示範錄音（移調 C 大調 · 完整六樂段 2分42秒）';
+
+      const loadEl = document.getElementById('osmd-loading');
+      loadEl.style.display = 'block';
+
+      if (!osmd) {
+        osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay('osmd-container', {
+          autoResize: true,
+          backend: 'svg',
+          drawTitle: true,
+          drawSubtitle: true,
+          drawComposer: true,
+          drawLyricist: true,
+          drawPartNames: false,
+          drawMeasureNumbers: true,
+          measureNumberInterval: 4,
+          followCursor: true,
+          cursorsOptions: [{ type: 0, color: '#d97706', alpha: 0.28, follow: true }]
+        });
+      }
+
+      await osmd.load(xmlUrl);
+      osmd.zoom = zoomLevel;
+      osmd.render();
+      loadEl.style.display = 'none';
+      indexCursorTimestamps();
+    }
+
+    function indexCursorTimestamps() {
+      cursorTimestamps = [];
+      cursorIdx = 0;
+      if (!osmd || !osmd.cursor) return;
+      osmd.cursor.reset();
+      let guard = 0;
+      while (!osmd.cursor.iterator.EndReached && guard < 4000) {
+        cursorTimestamps.push(osmd.cursor.iterator.currentTimeStamp.RealValue);
+        osmd.cursor.next();
+        guard++;
+      }
+      osmd.cursor.reset();
+      osmd.cursor.hide();
+    }
+
+    // --- 3. Live Playback Synced to OSMD Cursor + Concert Keyboard + Pedal ---
+    function stopPlayback() {
+      isPlaying = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      scheduledTimers.forEach(id => clearTimeout(id));
+      scheduledTimers = [];
+      try {
+        Tone.Transport.stop();
+        Tone.Transport.cancel();
+        if (samplerReady && sampler) sampler.releaseAll();
+        if (fallbackSynth) fallbackSynth.releaseAll();
+      } catch (e) {}
+      if (osmd && osmd.cursor) osmd.cursor.hide();
+      highlightKeys(new Set(), new Set(), false);
+      updatePlayUI();
+    }
+
+    function positionOsmdCursorAt(barIdx0) {
+      if (!osmd || !osmd.cursor) return;
+      osmd.cursor.reset();
+      cursorIdx = 0;
+      const targetWhole = barIdx0 * 1.0;
+      while (cursorIdx + 1 < cursorTimestamps.length && cursorTimestamps[cursorIdx] < targetWhole - 0.002) {
+        osmd.cursor.next();
+        cursorIdx++;
+      }
+      osmd.cursor.show();
+    }
+
+    async function startPlayback(fromBar = 0, toBarExclusive = null) {
+      if (!scoreData) return;
+      const mp3El = document.getElementById('studio-audio');
+      if (mp3El && !mp3El.paused) mp3El.pause();
+
+      await Tone.start();
+      stopPlayback();
+
+      const bars = scoreData.bars;
+      const startBi = Math.max(0, Math.min(bars.length - 1, fromBar));
+      const endBi = toBarExclusive !== null ? Math.min(bars.length, toBarExclusive) : bars.length;
+      const shift = keyMode === 'C' ? 2 : 0;
+      currentPlayStartBar = startBi;
+      isPlaying = true;
+      updatePlayUI();
+
+      // Build bar start times (seconds) with expressive tempo map
+      const barStartSec = {};
+      let t = 0.0;
+      for (let bi = startBi; bi < endBi; bi++) {
+        barStartSec[bi] = t;
+        const bpm = bars[bi].bpm * speedMult;
+        t += 4.0 * (60.0 / bpm);
+      }
+      const totalDurSec = t + (loopEnabled ? 0.15 : 3.2);
+
+      // Collect audio notes (merging tied notes cleanly!) + visual key timeline
+      const visualEvents = [];
+      const collect = (handKey, isRh) => {
+        const list = [];
+        for (let bi = startBi; bi < endBi; bi++) {
+          const bar = bars[bi];
+          const spb = 60.0 / (bar.bpm * speedMult);
+          const hasMidChord = bar.ch.some(([o]) => Math.abs(o - 2.0) < 0.01);
+          let cur = 0.0;
+          bar[handKey].forEach(ev => {
+            const st = barStartSec[bi] + cur * spb;
+            const dur = ev.d * spb;
+            const mids = ev.ns.map(nm => noteToMidi(nm) + shift).sort((a, b) => a - b);
+            if (mids.length > 0) {
+              visualEvents.push({ st, end: st + dur, hand: handKey, mids, bi, beat: cur });
+            }
+            if (ev.tied && list.length > 0 && bi > startBi) {
+              mids.forEach(tm => {
+                for (let k = list.length - 1; k >= 0; k--) {
+                  if (list[k].m === tm && Math.abs((list[k].st + list[k].dur) - st) < 0.16) {
+                    list[k].dur += dur;
+                    break;
+                  }
+                }
+              });
+            } else {
+              // Pedal release point (next harmonic change or bar end)
+              const pedReleaseBeat = (hasMidChord && cur < 2.0) ? 2.0 : 4.0;
+              const pedRing = bar.ped ? Math.max(dur, (pedReleaseBeat - cur) * spb) : dur;
+              const cnt = mids.length;
+              mids.forEach((m, idx) => {
+                const isTop = idx === cnt - 1;
+                const vel = bar.dyn * (isRh ? (isTop ? 0.82 : 0.48) : (idx === 0 ? 0.56 : 0.38)) * (ev.accent ? 1.12 : 1.0);
+                const roll = ev.arp ? idx * 0.024 : (isRh && cnt >= 3 ? idx * 0.008 : 0);
+                const finalDur = pedRing * (ev.fermata ? 1.85 : 1.0);
+                list.push({ st: st + roll, dur: finalDur, m, vel });
+              });
+            }
+            cur += ev.d;
+          });
+        }
+        return list;
+      };
+
+      const notesToPlay = [];
+      if (handMode !== 'lh') notesToPlay.push(...collect('rh', true));
+      if (handMode !== 'rh') notesToPlay.push(...collect('lh', false));
+
+      const originAudioTime = Tone.now() + 0.12;
+      notesToPlay.forEach(nt => {
+        triggerPianoNote(nt.m, originAudioTime + nt.st, nt.dur, nt.vel);
+      });
+
+      // Position OSMD cursor at start bar
+      positionOsmdCursorAt(startBi);
+
+      const tick = () => {
+        if (!isPlaying) return;
+        const elapsed = Tone.now() - originAudioTime;
+        if (elapsed >= totalDurSec) {
+          if (loopEnabled) {
+            const lf = Math.max(1, Math.min(76, parseInt(document.getElementById('loop-from').value, 10) || 1)) - 1;
+            const lt = Math.max(lf + 1, Math.min(76, parseInt(document.getElementById('loop-to').value, 10) || 76));
+            startPlayback(lf, lt);
+            return;
+          }
+          stopPlayback();
+          return;
+        }
+
+        // Determine current bar & beat
+        let curBi = startBi;
+        for (let bi = startBi; bi < endBi; bi++) {
+          if (elapsed >= barStartSec[bi] - 0.02) curBi = bi;
+          else break;
+        }
+        const spb = 60.0 / (bars[curBi].bpm * speedMult);
+        const curBeatInBar = Math.max(0, Math.min(3.99, (elapsed - barStartSec[curBi]) / spb));
+        const curAbsWhole = curBi + curBeatInBar / 4.0;
+
+        // Advance OSMD cursor strictly monotonically with pre-indexed timestamps
+        if (osmd && osmd.cursor) {
+          while (cursorIdx + 1 < cursorTimestamps.length && curAbsWhole >= cursorTimestamps[cursorIdx + 1] - 0.008) {
+            osmd.cursor.next();
+            cursorIdx++;
+          }
+        }
+
+        const rhSet = new Set(), lhSet = new Set();
+        for (const ve of visualEvents) {
+          if (elapsed >= ve.st - 0.015 && elapsed < ve.end) {
+            ve.mids.forEach(m => (ve.hand === 'rh' ? rhSet : lhSet).add(m));
+          }
+        }
+        highlightKeys(rhSet, lhSet, !!bars[curBi].ped && elapsed >= 0);
+
+        const secMap = { Intro:'[Intro] 前奏', Verse:'[A] 主歌', Chorus:'[B] 副歌', Interlude:'[C] 間奏', 'Grand Chorus':'[D] 八度高潮副歌', Coda:'[E] 感動尾奏' };
+        document.getElementById('live-status').textContent =
+          `${loopEnabled ? '🔁 循環 · ' : ''}${secMap[bars[curBi].sec] || bars[curBi].sec} · 第 ${curBi + 1} / ${bars.length} 小節 · ♩=${Math.round(bars[curBi].bpm * speedMult)}`;
+
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    // --- 4. Interactive Concert Keyboard Visualizer (A1 .. C6) ---
+    function renderPiano() {
+      const wrap = document.getElementById('piano-wrap');
+      wrap.innerHTML = '';
+      const whiteMidis = [];
+      for (let m = 33; m <= 86; m++) if ([0,2,4,5,7,9,11].includes(m % 12)) whiteMidis.push(m);
+      const wPct = 100 / whiteMidis.length;
+
+      whiteMidis.forEach((m, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.dataset.midi = m;
+        btn.className = 'pk-w absolute top-0 h-full rounded-b border border-stone-300 bg-white hover:bg-amber-50 flex flex-col items-center justify-end pb-1';
+        btn.style.left = `${i * wPct}%`; btn.style.width = `${wPct}%`;
+        if (m === 60) btn.innerHTML = '<span class="text-[11px] font-bold leading-none text-amber-700">C4</span>';
+        else if (m % 12 === 0) btn.innerHTML = `<span class="text-[10px] leading-none text-stone-400">C${Math.floor(m/12)-1}</span>`;
+        btn.addEventListener('pointerdown', async () => {
+          await Tone.start();
+          triggerPianoNote(m, Tone.now(), 1.1, 0.7);
+          btn.style.backgroundColor = m >= 60 ? '#f59e0b' : '#2563eb';
+          setTimeout(() => { if (!isPlaying) btn.style.backgroundColor = '#ffffff'; }, 240);
+        });
+        wrap.appendChild(btn);
+      });
+
+      whiteMidis.forEach((m, i) => {
+        if (![0,2,5,7,9].includes(m % 12) || m + 1 > 86) return;
+        const bk = document.createElement('button');
+        bk.type = 'button'; bk.dataset.midi = m + 1;
+        bk.className = 'pk-b absolute top-0 h-[58%] rounded-b-sm z-10';
+        bk.style.left = `${(i + 0.65) * wPct}%`; bk.style.width = `${wPct * 0.68}%`;
+        bk.style.backgroundColor = '#26221e';
+        bk.addEventListener('pointerdown', async () => {
+          await Tone.start();
+          triggerPianoNote(m + 1, Tone.now(), 1.1, 0.7);
+          bk.style.backgroundColor = m + 1 >= 60 ? '#f59e0b' : '#2563eb';
+          setTimeout(() => { if (!isPlaying) bk.style.backgroundColor = '#26221e'; }, 240);
+        });
+        wrap.appendChild(bk);
+      });
+    }
+
+    function highlightKeys(rhSet, lhSet, pedDown) {
+      const ped = document.getElementById('ped-badge');
+      if (pedDown) {
+        ped.style.background = '#fef3c7'; ped.style.borderColor = '#d97706'; ped.style.color = '#92400e';
+      } else {
+        ped.style.background = 'var(--panel-soft)'; ped.style.borderColor = 'var(--border)'; ped.style.color = 'var(--muted)';
+      }
+      document.querySelectorAll('#piano-wrap [data-midi]').forEach(el => {
+        const m = parseInt(el.dataset.midi, 10);
+        const isB = el.classList.contains('pk-b');
+        if (rhSet.has(m) && lhSet.has(m)) el.style.backgroundColor = '#059669';
+        else if (rhSet.has(m)) el.style.backgroundColor = '#f59e0b';
+        else if (lhSet.has(m)) el.style.backgroundColor = '#1d4ed8';
+        else el.style.backgroundColor = isB ? '#26221e' : '#ffffff';
+      });
+    }
+
+    function updatePlayUI() {
+      document.getElementById('play-icon').textContent = isPlaying ? '⏹' : '▶';
+      document.getElementById('play-label').textContent = isPlaying ? '停止演奏' : 'Yamaha C5 同步跟譜演奏';
+    }
+
+    // --- 5. Wire Controls ---
+    document.getElementById('studio-audio').addEventListener('play', () => { if (isPlaying) stopPlayback(); });
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      if (isPlaying) { stopPlayback(); return; }
+      if (loopEnabled) {
+        const lf = Math.max(1, Math.min(76, parseInt(document.getElementById('loop-from').value, 10) || 1)) - 1;
+        const lt = Math.max(lf + 1, Math.min(76, parseInt(document.getElementById('loop-to').value, 10) || 76));
+        startPlayback(lf, lt);
+      } else {
+        startPlayback(0, null);
+      }
+    });
+
+    document.querySelectorAll('.sec-jump').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const b = parseInt(btn.dataset.bar, 10);
+        loopEnabled = false;
+        document.getElementById('btn-loop').classList.remove('btn-active');
+        startPlayback(b, null);
+      });
+    });
+
+    document.querySelectorAll('.key-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const wasPlaying = isPlaying;
+        stopPlayback();
+        document.querySelectorAll('.key-btn').forEach(b => {
+          b.classList.toggle('btn-active', b === btn);
+          b.style.color = b === btn ? '' : 'var(--muted)';
+        });
+        await loadScoreKey(btn.dataset.key);
+        if (wasPlaying) startPlayback(currentPlayStartBar, null);
+      });
+    });
+
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        speedMult = parseFloat(btn.dataset.speed);
+        document.querySelectorAll('.speed-btn').forEach(b => {
+          b.classList.toggle('btn-active', b === btn);
+          b.style.color = b === btn ? '' : 'var(--muted)';
+        });
+        if (isPlaying) startPlayback(currentPlayStartBar, null);
+      });
+    });
+
+    document.querySelectorAll('.hand-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        handMode = btn.dataset.hand;
+        document.querySelectorAll('.hand-btn').forEach(b => {
+          b.classList.toggle('btn-active', b === btn);
+          b.style.color = b === btn ? '' : 'var(--muted)';
+        });
+        if (isPlaying) startPlayback(currentPlayStartBar, null);
+      });
+    });
+
+    document.getElementById('btn-loop').addEventListener('click', e => {
+      loopEnabled = !loopEnabled;
+      e.currentTarget.classList.toggle('btn-active', loopEnabled);
+      if (loopEnabled) {
+        const lf = Math.max(1, Math.min(76, parseInt(document.getElementById('loop-from').value, 10) || 1)) - 1;
+        const lt = Math.max(lf + 1, Math.min(76, parseInt(document.getElementById('loop-to').value, 10) || 76));
+        startPlayback(lf, lt);
+      }
+    });
+
+    document.getElementById('zoom-in').addEventListener('click', () => {
+      zoomLevel = Math.min(1.25, +(zoomLevel + 0.08).toFixed(2));
+      document.getElementById('zoom-val').textContent = Math.round(zoomLevel * 100) + '%';
+      if (osmd) { osmd.zoom = zoomLevel; osmd.render(); }
+    });
+    document.getElementById('zoom-out').addEventListener('click', () => {
+      zoomLevel = Math.max(0.68, +(zoomLevel - 0.08).toFixed(2));
+      document.getElementById('zoom-val').textContent = Math.round(zoomLevel * 100) + '%';
+      if (osmd) { osmd.zoom = zoomLevel; osmd.render(); }
+    });
+
+    document.getElementById('btn-notes').addEventListener('click', e => {
+      const d = document.getElementById('notes-drawer');
+      const hidden = d.classList.toggle('hidden');
+      e.currentTarget.textContent = hidden ? '📖 編曲與演奏詮釋筆記 ▾' : '📖 編曲與演奏詮釋筆記 ▴';
+    });
+
+    document.getElementById('btn-toggle-kb').addEventListener('click', e => {
+      kbOpen = !kbOpen;
+      document.getElementById('kb-body').style.display = kbOpen ? 'block' : 'none';
+      document.body.style.paddingBottom = kbOpen ? '9rem' : '3.5rem';
+      e.currentTarget.textContent = kbOpen ? '收合鍵盤 ▾' : '展開鍵盤 ▴';
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => {
+      if (osmd && osmd.cursor) osmd.cursor.hide();
+      window.print();
+    });
+
+    // --- Boot ---
+    (async () => {
+      renderPiano();
+      initPianoEngine();
+      const resp = await fetch('scores/score-data.json');
+      scoreData = await resp.json();
+      await loadScoreKey('Bb');
+    })();
+  </script>
+</body>
+</html>

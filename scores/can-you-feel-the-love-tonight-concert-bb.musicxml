@@ -38,12 +38,6 @@
       </attributes>
       <direction placement="above">
         <direction-type>
-          <rehearsal font-weight="bold" enclosure="rectangle">Intro</rehearsal>
-        </direction-type>
-        <staff>1</staff>
-      </direction>
-      <direction placement="above">
-        <direction-type>
           <words font-weight="bold" font-size="11">Andante espressivo  (♩ = 118)</words>
         </direction-type>
         <staff>1</staff>

@@ -119,7 +119,7 @@
       <!-- Studio Pre-Rendered MP3 Bar -->
       <div class="panel-soft rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0">
-          <div id="mp3-label" class="text-xs font-semibold">🎼 音樂廳演奏示範錄音（原調 B♭ 大調 · 完整六樂段 2分42秒）</div>
+          <div id="mp3-label" class="text-xs font-semibold">🎼 音樂廳演奏示範錄音（原調 B♭ 大調 · 完整六樂段 2分40秒）</div>
           <div class="text-xs" style="color: var(--muted);">可直接聽完整音樂廳錄音，或點下方「▶ Yamaha C5 同步跟譜演奏」即時跟隨游標與鍵盤</div>
         </div>
         <audio id="studio-audio" controls preload="metadata" class="w-full sm:w-80">
@@ -338,8 +338,8 @@
       audioEl.load();
       if (wasPlayingMp3) audioEl.play().catch(() => {});
       document.getElementById('mp3-label').textContent = km === 'Bb'
-        ? '🎼 音樂廳演奏示範錄音（原調 B♭ 大調 · 完整六樂段 2分42秒）'
-        : '🎼 音樂廳演奏示範錄音（移調 C 大調 · 完整六樂段 2分42秒）';
+        ? '🎼 音樂廳演奏示範錄音（原調 B♭ 大調 · 完整六樂段 2分40秒）'
+        : '🎼 音樂廳演奏示範錄音（移調 C 大調 · 完整六樂段 2分40秒）';
 
       const loadEl = document.getElementById('osmd-loading');
       loadEl.style.display = 'block';
